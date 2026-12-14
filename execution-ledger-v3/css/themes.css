@@ -1,0 +1,51 @@
+/*
+  Themes. Each one changes colour, font, corner shape and background,
+  so they feel different and not just re-tinted.
+  To add a theme: copy a block here and add its name in js/config.js.
+*/
+:root {
+  --r1: #f5c542; --r2: #86e29b; --r3: #25a35a; --r4: #0f6b3a; --miss: #e5484d;
+}
+
+/* dark: trading desk */
+[data-theme="obsidian"] {
+  --bg: #0b0f14; --card: #141b23; --line: #25303c; --tx: #e8eef4; --mut: #8a9bad; --ac: #2fd39a; --off: #3a4553;
+  --radius: 10px; --font: system-ui, sans-serif; --shadow: 0 18px 30px -18px #000;
+  --pattern: radial-gradient(circle at 80% 0%, #15352c, transparent 45%);
+  color-scheme: dark;
+}
+/* dark: engineering blueprint */
+[data-theme="blueprint"] {
+  --bg: #0a2342; --card: #0f2d52; --line: #3d6a9c; --tx: #eaf4ff; --mut: #a3c0df; --ac: #6fe3ff; --off: #2a4b73;
+  --radius: 0; --font: ui-monospace, Consolas, monospace; --shadow: 6px 6px 0 #06182e;
+  --pattern: repeating-linear-gradient(0deg, #ffffff0d 0 1px, transparent 1px 28px), repeating-linear-gradient(90deg, #ffffff0d 0 1px, transparent 1px 28px);
+  color-scheme: dark;
+}
+/* dark: warm furnace */
+[data-theme="ember"] {
+  --bg: #1a0f0a; --card: #2a1a11; --line: #4d3020; --tx: #ffeede; --mut: #c29d84; --ac: #ff8a3d; --off: #5a3d2c;
+  --radius: 22px 4px; --font: "Trebuchet MS", sans-serif; --shadow: 0 14px 34px -14px #ff6a0055;
+  --pattern: radial-gradient(ellipse at 50% 115%, #6b2708, transparent 60%);
+  color-scheme: dark;
+}
+/* dark: night sky */
+[data-theme="nebula"] {
+  --bg: #0e0a24; --card: #1d1745cc; --line: #43388a; --tx: #f0edff; --mut: #aca4dd; --ac: #c08bff; --off: #3b3270;
+  --radius: 28px; --font: "Segoe UI", system-ui, sans-serif; --shadow: 0 0 36px -16px #a866ff;
+  --pattern: radial-gradient(circle at 10% 20%, #3b1d7a, transparent 40%), radial-gradient(circle at 90% 70%, #0d4a6e, transparent 40%);
+  color-scheme: dark;
+}
+/* light: ruled ledger paper */
+[data-theme="paper"] {
+  --bg: #f7f6f0; --card: #fffefa; --line: #b9c4bd; --tx: #16261d; --mut: #52665a; --ac: #a3293d; --off: #cdd3ce;
+  --radius: 2px; --font: Georgia, serif; --shadow: 3px 4px 0 #16261d22;
+  --pattern: repeating-linear-gradient(transparent 0 31px, #4a7fb52b 31px 32px);
+  color-scheme: light;
+}
+/* light: soft sky */
+[data-theme="daylight"] {
+  --bg: #e9f1fb; --card: #ffffff; --line: #ccdaec; --tx: #0f1f38; --mut: #52688a; --ac: #1f5fe0; --off: #c6d3e6;
+  --radius: 18px; --font: Verdana, sans-serif; --shadow: 0 16px 30px -18px #1f5fe066;
+  --pattern: linear-gradient(160deg, #cfe3ff, transparent 50%);
+  color-scheme: light;
+}

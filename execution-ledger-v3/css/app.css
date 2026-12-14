@@ -1,0 +1,129 @@
+/* ---------- Base ---------- */
+* { box-sizing: border-box; margin: 0; }
+body {
+  min-height: 100vh;
+  padding: 56px 12px 96px;
+  background: var(--pattern), var(--bg);
+  background-attachment: fixed;
+  color: var(--tx);
+  font: 15px/1.5 var(--font);
+  overflow-x: hidden;
+}
+h1 { font-size: clamp(24px, 6vw, 40px); line-height: 1.1; }
+h2 { font-size: 16px; }
+.mut { color: var(--mut); font-size: 13px; }
+
+/* ---------- Controls: raised keys that press down ---------- */
+button, input, select, textarea {
+  min-height: 44px; max-width: 100%; padding: 8px 12px;
+  border: 1px solid var(--line); border-radius: min(var(--radius), 14px);
+  background: var(--bg); color: inherit; font: inherit;
+}
+input, select, textarea { width: 100%; font-size: 16px; box-shadow: inset 0 3px 6px #0002; }
+button { cursor: pointer; box-shadow: 0 4px 0 var(--line); transition: transform .12s, box-shadow .12s; }
+button:active:enabled { transform: translateY(4px); box-shadow: none; }
+button:disabled { opacity: .4; cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+[aria-pressed="true"], [aria-current="page"] { border-color: var(--ac); box-shadow: 0 4px 0 var(--ac); font-weight: 700; }
+
+/* ---------- Layout ---------- */
+main { max-width: 1100px; margin: auto; }
+.card {
+  min-width: 0;
+  margin-bottom: 14px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: inset 0 1px #ffffff1f, 0 5px 0 var(--line), var(--shadow);
+}
+.tilt { transition: transform .15s; }
+.stack > * + *, .card > * + * { margin-top: 10px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.stats .card { margin: 0; }
+.stats b { display: block; font-size: 28px; }
+
+/* ---------- Dock: bottom on phones, left rail on desktop ---------- */
+#dock {
+  position: fixed; z-index: 5;
+  left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom));
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+#dock button { padding: 4px; font-size: 13px; }
+
+/* ---------- Hero with 3D day dial ---------- */
+.hero { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.scene { flex: none; perspective: 600px; }
+.dial {
+  position: relative;
+  width: 112px; height: 112px;
+  border-radius: 50%;
+  transform: rotateX(var(--rx, 38deg)) rotateY(var(--ry, -12deg));
+  transform-style: preserve-3d;
+  transition: transform .2s;
+}
+.dial i, .dial b { position: absolute; inset: 0; border-radius: 50%; }
+.dial i {
+  background: conic-gradient(var(--ac) var(--done, 0%), var(--line) 0);
+  -webkit-mask: radial-gradient(transparent 55%, #000 56%);
+  mask: radial-gradient(transparent 55%, #000 56%);
+}
+.dial i:nth-child(1) { transform: translateZ(-14px); filter: brightness(.45); }
+.dial i:nth-child(2) { transform: translateZ(-7px); filter: brightness(.65); }
+.dial b { display: grid; place-content: center; transform: translateZ(18px); font-size: 14px; font-variant-numeric: tabular-nums; }
+
+/* ---------- Tasks and ratings ---------- */
+.task { padding: 12px 0 0 12px; border-left: 5px solid var(--c, var(--line)); overflow-wrap: anywhere; }
+.task > * + * { margin-top: 8px; }
+.pills { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 6px; }
+.pills button { padding: 4px; border-bottom: 4px solid var(--c); font-size: 12px; }
+.pills button[aria-pressed="true"] { background: var(--c); color: #06150c; box-shadow: none; }
+.pills button[data-strong][aria-pressed="true"] { color: #fff; }
+
+/* ---------- Stats ---------- */
+.tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin: 12px 0 18px; }
+.tabs button { padding: 0; font-size: 13px; }
+svg { display: block; width: 100%; touch-action: pan-y; }
+.big { display: block; font-size: 44px; line-height: 1; font-variant-numeric: tabular-nums; }
+.heat { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; max-width: 460px; padding-bottom: 6px; }
+.heat small { text-align: center; color: var(--mut); font-size: 11px; }
+.tile { min-height: 0; aspect-ratio: 1; padding: 0; background: var(--c); font-size: 11px; box-shadow: 0 3px 0 #0005; text-shadow: 0 0 3px var(--bg); }
+.heat.year { grid-template-columns: none; grid-template-rows: repeat(7, 16px); grid-auto-flow: column; grid-auto-columns: 16px; gap: 3px; max-width: none; overflow-x: auto; }
+.year .tile { border-radius: 3px; box-shadow: none; }
+.key::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 5px; border-radius: 3px; background: var(--c); }
+
+/* ---------- Settings ---------- */
+.themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+.themes button { padding: 8px; font-size: 12px; }
+.themes span { display: block; height: 52px; margin-bottom: 6px; border-radius: 8px; border: 1px solid var(--line); }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.week button { padding: 0; font-size: 12px; }
+.setting { display: flex; align-items: center; justify-content: space-between; width: 100%; text-align: left; }
+.setting small { display: block; color: var(--mut); }
+.setting i { font-size: 24px; font-style: normal; }
+.danger b { color: var(--miss); }
+
+/* ---------- Install button and dialogs ---------- */
+#installFab { position: fixed; z-index: 4; top: 8px; right: 8px; width: 44px; border-radius: 50%; opacity: .45; }
+#installFab:hover, #installFab:focus-visible { opacity: 1; }
+[hidden] { display: none !important; }
+dialog {
+  width: min(92vw, 420px); margin: auto; padding: 18px;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--card); color: var(--tx);
+}
+dialog > * + * { margin-top: 10px; }
+dialog::backdrop { background: #000a; }
+
+/* ---------- Larger screens ---------- */
+@media (min-width: 900px) {
+  body { padding: 28px 28px 28px 150px; }
+  #dock { top: 20px; bottom: 20px; left: 20px; right: auto; width: 108px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+  .two { display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; align-items: start; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
